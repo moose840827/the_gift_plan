@@ -1639,7 +1639,7 @@ button.tv-btn[aria-pressed=true]:hover:not(:disabled){
 </div>
 <div class="story-layout">
 <div class="panel story-editor">
-<div id="storyImported" class="callout" hidden><strong>本局玩家資料已帶入</strong><p id="storyImportedSummary" style="margin:6px 0;overflow-wrap:anywhere"></p><small>只帶入姓名、角色及兩份禮物的原主人；切換各款圖框時可自行修改，其餘欄位自行填寫。</small></div><h3 id="storyEditorHeading">玩家檔案設定</h3>
+<div id="storyImported" class="callout" hidden><strong>本局玩家資料已帶入</strong><p id="storyImportedSummary" style="margin:6px 0;overflow-wrap:anywhere"></p><small>切換玩家檔案、天堂好禮或地獄壞禮時，僅會自動帶入姓名、角色編號，以及天堂／地獄禮物來自誰。其他內容可自行填寫。</small></div><h3 id="storyEditorHeading">玩家檔案設定</h3>
 <div class="story-mode-note" id="storyModeNote">免上傳照片即可匯出<strong>純角色卡</strong>；上傳照片後，角色圖示會出現在圖片下方的金色徽章裡。</div>
 <!-- Optional Icon toggle for non-avatar frames -->
 <label class="story-toggle" hidden="" id="storyAttachIconWrap"><input id="storyAttachIcon" type="checkbox"/> <span>在名字旁顯示我的角色圖示</span></label>
@@ -1678,8 +1678,9 @@ button.tv-btn[aria-pressed=true]:hover:not(:disabled){
 <!-- Frame-specific fields: 1) Avatar -->
 <div class="story-fields-group" id="storyAvatarFields">
 <div class="field"><label for="storyName">你的名字／暱稱（選填）</label><input id="storyName" maxlength="20" placeholder="例如：小安 / Alice"/></div>
+<div class="field"><label for="storyRoleTag">角色編號（自動帶入，可修改）</label><input id="storyRoleTag" inputmode="numeric" maxlength="2" placeholder="例如：03"/></div>
 
-<div class="field"><label for="storyTitle">個人稱號（選填）</label><input id="storyTitle" maxlength="20" placeholder="例如：冷靜的觀察者"/></div>
+<div class="field"><label for="storyTitle">角色小標（選填）</label><input id="storyTitle" maxlength="20" placeholder="例如：03 號玩家"/></div>
 </div>
 <!-- Frame-specific fields: 2) Event Group Photo -->
 <div class="story-fields-group" hidden="" id="storyEventFields">
@@ -1688,9 +1689,8 @@ button.tv-btn[aria-pressed=true]:hover:not(:disabled){
 </div>
 <!-- Frame-specific fields: 3 & 4) Heaven / Hell Gift -->
 <div class="story-fields-group" hidden="" id="storyGiftFields">
-<div class="field"><label for="storyGiftName" id="storyGiftNameLabel">這份好禮是（禮物名稱）</label><input id="storyGiftName" maxlength="24" placeholder="例如：手沖咖啡禮盒"/></div>
-<div class="field"><label for="storyGiver" id="storyGiverLabel">來自誰的準備（選填）</label><input id="storyGiver" maxlength="20" placeholder="例如：小安"/></div>
-<div class="field" id="storyDetailWrap"><label for="storyGiftDetail">禮物特色（選填）</label><input id="storyGiftDetail" maxlength="20" placeholder="例如：實用又有質感"/></div>
+<div class="field"><label for="storyGiftName" id="storyGiftNameLabel">禮物小標題（選填）</label><input id="storyGiftName" maxlength="24" placeholder="例如：天堂好禮 / 地獄壞禮"/></div>
+<div class="field"><label for="storyGiver" id="storyGiverLabel">收到誰的禮物</label><input id="storyGiver" maxlength="20" placeholder="例如：小安"/></div>
 </div>
 <!-- Shared optional one-line caption -->
 <div class="field"><label for="storyCaption" id="storyCaptionLabel">一句話紀念（選填）</label><input id="storyCaption" maxlength="40" placeholder="例如：今天的命運，由我決定。"/></div>
@@ -1879,25 +1879,25 @@ const storyMeta = {
     heading: '天堂好禮開箱設定',
     accent: '#37B88E', subCol: '#9FE6CD',
     photoLabel: '拍下你抽到的天堂好禮',
-    giftLabel: '這份好禮是（禮物名稱）',
-    giftPh: '例如：手沖咖啡禮盒',
-    giverLabel: '來自誰的準備（選填）',
+    giftLabel: '禮物小標題（選填）',
+    giftPh: '例如：天堂好禮',
+    giverLabel: '收到誰的禮物',
     giverPh: '例如：小安',
     captionLabel: '開箱一句話（選填）',
-    captionPh: '例如：猜對價格太值得了！',
-    note: '專為曬出天堂好禮設計：記錄禮物名稱、感謝原主人與禮物特色，不再重複顯示自己名字。'
+    captionPh: '例如：這份禮物太會選了！',
+    note: '專為曬出天堂好禮設計：重點顯示姓名、角色編號，以及你收到的是誰的禮物。'
   },
   hell: {
     heading: '地獄壞禮開箱設定',
     accent: '#D9384D', subCol: '#F4A2AD',
     photoLabel: '拍下你拿到的地獄壞禮',
-    giftLabel: '這份壞禮是（禮物名稱）',
-    giftPh: '例如：巨型尖叫雞',
-    giverLabel: '罪魁禍首／原主人（選填）',
+    giftLabel: '禮物小標題（選填）',
+    giftPh: '例如：地獄壞禮',
+    giverLabel: '收到誰的禮物',
     giverPh: '例如：阿傑',
     captionLabel: '吐槽一句話（選填）',
     captionPh: '例如：被防火牆害慘了…',
-    note: '專為吐槽地獄壞禮設計：點名原主人與寫下崩潰心得，不重複顯示多餘資訊。'
+    note: '專為吐槽地獄壞禮設計：重點顯示姓名、角色編號，以及你收到的是誰的禮物。'
   }
 };
 
@@ -1912,6 +1912,7 @@ function selectPlayerIcon(n){
   $('storySeat').value = String(n);
   const key = pad(n);
   if($('storyIconLabel')) $('storyIconLabel').textContent = `目前：造型 ${key}`;
+  if($('storyRoleTag') && (!$('storyRoleTag').value || $('storyRoleTag').value.length<2)) $('storyRoleTag').value = key;
   document.querySelectorAll('[data-icon-pick]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.iconPick === n)));
   drawStory();
 }
@@ -2110,7 +2111,8 @@ function getCardLines(){
   const caption = $('storyCaption').value.trim();
   if(storyKind === 'avatar'){
     const name = $('storyName').value.trim();
-    const title = $('storyTitle').value.trim();
+    const roleTag = ($('storyRoleTag')?.value || $('storySeat').value || '').trim();
+    const title = $('storyTitle').value.trim() || (roleTag ? `${String(roleTag).padStart(2,'0')} 號玩家` : '');
     return { main: name, sub: title, cap: caption };
   }
   if(storyKind === 'event'){
@@ -2118,14 +2120,17 @@ function getCardLines(){
     const evMeta = $('storyEventMeta').value.trim();
     return { main: evTitle, sub: evMeta, cap: caption };
   }
-  // heaven or hell: original R8.4 nameplate, without price.
+  // heaven or hell: keep the story focused on player identity + who the gift came from
   const giftName = $('storyGiftName').value.trim();
   const giver = $('storyGiver').value.trim();
-  const detail = storyKind === 'heaven' ? $('storyGiftDetail').value.trim() : '';
+  const roleTag = ($('storyRoleTag')?.value || $('storySeat').value || '').trim();
+  const name = $('storyName').value.trim();
+  const main = giver ? `收到 ${giver} 的禮物` : (giftName || (storyKind === 'heaven' ? '天堂好禮' : '地獄壞禮'));
   const subParts = [];
-  if(giver) subParts.push(`FROM ${giver}`);
-  if(detail) subParts.push(detail);
-  return { main: giftName, sub: subParts.join('  ·  '), cap: caption };
+  if(name) subParts.push(name);
+  if(roleTag) subParts.push(`${String(roleTag).padStart(2,'0')} 號玩家`);
+  const sub = giftName && giver ? `${giftName}  ·  ${subParts.join('  ·  ')}` : subParts.join('  ·  ');
+  return { main, sub, cap: caption };
 }
 
 function drawStory(){
@@ -2185,16 +2190,16 @@ function drawStory(){
   if(showCard && hasAnyText){
     const isAvatar = storyKind === 'avatar';
     const hasMini = attachMiniIcon && playerIconReady[seatKey];
-    const cardW = isAvatar ? 580 : 626;
+    const cardW = isAvatar ? 660 : 720;
     const rows = [];
-    if(main) rows.push({ type: 'main', text: main, size: isAvatar ? 44 : 45, col: '#F6F2E8', weight: 700, h: 56 });
-    if(sub)  rows.push({ type: 'sub',  text: sub,  size: isAvatar ? 28 : 29, col: m.subCol,  weight: 700, h: 44 });
-    if(cap)  rows.push({ type: 'cap',  text: `「${cap}」`, size: isAvatar ? 27 : 28, col: '#E3DED2', weight: 500, h: 48, divider: rows.length > 0 });
+    if(main) rows.push({ type: 'main', text: main, size: isAvatar ? 56 : 58, col: '#F6F2E8', weight: 700, h: isAvatar ? 68 : 72 });
+    if(sub)  rows.push({ type: 'sub',  text: sub,  size: isAvatar ? 35 : 36, col: m.subCol,  weight: 700, h: 52 });
+    if(cap)  rows.push({ type: 'cap',  text: `「${cap}」`, size: isAvatar ? 31 : 32, col: '#E3DED2', weight: 500, h: 56, divider: rows.length > 0 });
 
     const padY = 28;
     const divExtra = rows.some(r => r.divider) ? 18 : 0;
     const bodyH = rows.reduce((acc, r) => acc + r.h, 0) + divExtra;
-    const cardH = Math.max(hasMini ? 124 : 96, bodyH + padY * 2);
+    const cardH = Math.max(hasMini ? 148 : 126, bodyH + padY * 2 + 6);
     const cardX = (1080 - cardW) / 2;
     const cardY = (isAvatar ? 1428 : 1650) - cardH;
 
@@ -2262,6 +2267,29 @@ function drawStory(){
     ctx.restore();
   }
 
+  const roleValue = (($('storyRoleTag') && $('storyRoleTag').value.trim()) || String(seat).padStart(2,'0')).padStart(2,'0');
+  const badgeCx = 870, badgeCy = storyKind === 'avatar' ? 245 : 258;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(badgeCx, badgeCy, 72, 0, Math.PI * 2);
+  const badgeGrad = ctx.createRadialGradient(badgeCx, badgeCy - 14, 8, badgeCx, badgeCy, 76);
+  badgeGrad.addColorStop(0, '#F6E5BF');
+  badgeGrad.addColorStop(0.7, '#C8A76B');
+  badgeGrad.addColorStop(1, '#8D6A34');
+  ctx.fillStyle = badgeGrad;
+  ctx.fill();
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = 'rgba(255,245,220,.75)';
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(badgeCx, badgeCy, 58, 0, Math.PI * 2);
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(48,36,16,.55)';
+  ctx.stroke();
+  storyText('PLAYER', badgeCx, badgeCy - 18, 18, '#4A3514', roman, 96, 700);
+  storyText(roleValue, badgeCx, badgeCy + 20, 52, '#20160A', roman, 96, 800);
+  ctx.restore();
+
   const canExport = frameReady[storyKind] && (storyKind === 'avatar' ? playerIconReady[seatKey] : hasPhoto);
   $('storyDownload').disabled = !canExport;
   if($('storyQuickDownload')) $('storyQuickDownload').disabled = !canExport;
@@ -2275,15 +2303,14 @@ function syncStoryIconVisibility(){
 
 let checkinData=null, checkinDrafts=null;
 function parseCheckin(){
- try{const hash=location.hash;if(!hash.startsWith('#story?'))return null;const raw=new URLSearchParams(hash.slice(7)).get('result');if(!raw||raw.length>3000)return null;const d=JSON.parse(raw);const seat=n=>Number.isInteger(n)&&n>=1&&n<=11;const name=t=>typeof t==='string'&&t.length<=20;const giver=x=>x&&name(x.giver);if(![1,2].includes(d.v)||!seat(d.seat)||!name(d.name)||!giver(d.heaven)||!giver(d.hell))return null;return {v:2,seat:d.seat,name:d.name,heaven:{giver:d.heaven.giver},hell:{giver:d.hell.giver}};}catch{return null;}
+ try{const hash=location.hash; if(!hash.startsWith('#story?'))return null;const raw=new URLSearchParams(hash.slice(7)).get('result');if(!raw||raw.length>3000)return null;const d=JSON.parse(raw);const seat=n=>Number.isInteger(n)&&n>=1&&n<=11;const name=s=>typeof s==='string'&&s.length<=20;const g=x=>x&&seat(x.seat)&&x.seat!==d.seat&&name(x.giver);if(d.v!==1||!seat(d.seat)||!name(d.name)||!Number.isInteger(d.tokens)||d.tokens<0||d.tokens>176||!g(d.heaven)||!g(d.hell))return null;return d;}catch{return null;}
 }
-const checkinFields=['storyGiftName','storyGiver','storyGiftDetail','storyCaption'];
+const checkinFields=['storyGiftName','storyGiver','storyRoleTag','storyCaption'];
 function storeCheckinDraft(k){if(!checkinDrafts||!['avatar','event','heaven','hell'].includes(k))return;checkinDrafts[k]=Object.fromEntries(checkinFields.map(id=>[id,$(id).value]));}
 function applyCheckinDraft(k){if(!checkinDrafts)return;const d=checkinDrafts[k];for(const id of checkinFields)$(id).value=d?.[id]||'';}
 function importCheckin(d){if(!d)return;checkinData=d;
- checkinDrafts={avatar:{},event:{},heaven:{storyGiver:d.heaven.giver},hell:{storyGiver:d.hell.giver}};
- $('storyName').value=d.name;$('storyTitle').value='';$('storyEventTitle').value='';$('storyEventMeta').value='';$('storyAttachIcon').checked=true;selectPlayerIcon(d.seat);$('storyImported').hidden=false;$('storyImportedSummary').textContent=`${pad(d.seat)} · ${d.name} ｜ 天堂：${d.heaven.giver} ｜ 地獄：${d.hell.giver}`;storyKind='avatar';applyCheckinDraft('avatar');setStory('avatar');
- try{history.replaceState(null,'','#story');}catch(e){}
+ checkinDrafts={avatar:{storyCaption:''},event:{},heaven:{storyGiftName:'天堂好禮',storyGiver:d.heaven.giver,storyRoleTag:pad(d.seat)},hell:{storyGiftName:'地獄壞禮',storyGiver:d.hell.giver,storyRoleTag:pad(d.seat)}};
+ $('storyName').value=d.name;$('storyTitle').value=`${pad(d.seat)} 號玩家`;$('storyRoleTag').value=pad(d.seat);$('storyAttachIcon').checked=true;selectPlayerIcon(d.seat);$('storyImported').hidden=false;$('storyImportedSummary').textContent=`${d.name} ｜ ${pad(d.seat)} 號玩家 ｜ 天堂：${d.heaven.giver} ｜ 地獄：${d.hell.giver}`;storyKind='avatar';applyCheckinDraft('avatar');setStory('avatar');
 }
 function setStory(k){
   if(checkinData){storeCheckinDraft(storyKind);applyCheckinDraft(k);}
@@ -2305,15 +2332,13 @@ function setStory(k){
     $('storyGiftName').placeholder = m.giftPh;
     $('storyGiverLabel').textContent = m.giverLabel;
     $('storyGiver').placeholder = m.giverPh;
-    $('storyDetailWrap').hidden = k !== 'heaven';
-    $('storyDetailWrap').style.display = k === 'heaven' ? '' : 'none';
   }
   syncStoryIconVisibility();
   drawStory();
 }
 document.querySelectorAll('[data-story]').forEach(b => b.onclick = () => setStory(b.dataset.story));
 $('storyAttachIcon').addEventListener('change', () => { syncStoryIconVisibility(); drawStory(); });
-['storySeat','storyName','storyTitle','storyEventTitle','storyEventMeta','storyGiftName','storyGiver','storyGiftDetail','storyCaption','storyZoom','storyX','storyY','storyShowCard'].forEach(id => {
+['storySeat','storyName','storyTitle','storyEventTitle','storyEventMeta','storyGiftName','storyGiver','storyRoleTag','storyCaption','storyZoom','storyX','storyY','storyShowCard'].forEach(id => {
   if($(id)) $(id).addEventListener(id === 'storyShowCard' ? 'change' : 'input', drawStory);
 });
 document.querySelectorAll('input[name="badgeBg"]').forEach(r => r.addEventListener('change', drawStory));

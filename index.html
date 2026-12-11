@@ -2045,7 +2045,7 @@ function drawPureIconShowcase(seatKey){
   ctx.fillStyle = rightGlow;
   ctx.fillRect(420, 400, 500, 1100);
 
-  const icx = 540, icy = 865;
+  const icx = 540, icy = 940; // moved slightly downward for a more centered avatar-story composition
   ctx.save();
   const halo = ctx.createRadialGradient(icx, icy, 30, icx, icy, 290);
   halo.addColorStop(0, 'rgba(235, 212, 162, 0.36)');

@@ -1639,7 +1639,7 @@ button.tv-btn[aria-pressed=true]:hover:not(:disabled){
 </div>
 <div class="story-layout">
 <div class="panel story-editor">
-<h3 id="storyEditorHeading">玩家檔案設定</h3>
+<div id="storyImported" class="callout" hidden><strong>本局玩家資料已帶入</strong><p id="storyImportedSummary" style="margin:6px 0;overflow-wrap:anywhere"></p><small>切換玩家檔案、天堂好禮或地獄壞禮，對應欄位會自動帶入；可自行修改。請上傳實際禮物照片及補上品名。</small></div><h3 id="storyEditorHeading">玩家檔案設定</h3>
 <div class="story-mode-note" id="storyModeNote">免上傳照片即可匯出<strong>純角色卡</strong>；上傳照片後，角色圖示會出現在圖片下方的金色徽章裡。</div>
 <!-- Optional Icon toggle for non-avatar frames -->
 <label class="story-toggle" hidden="" id="storyAttachIconWrap"><input id="storyAttachIcon" type="checkbox"/> <span>在名字旁顯示我的角色圖示</span></label>
@@ -2274,7 +2274,19 @@ function syncStoryIconVisibility(){
   $('storyIconWallWrap').hidden = !isAvatar && !$('storyAttachIcon').checked;
 }
 
+let checkinData=null, checkinDrafts=null;
+function parseCheckin(){
+ try{const hash=location.hash; if(!hash.startsWith('#story?'))return null;const raw=new URLSearchParams(hash.slice(7)).get('result');if(!raw||raw.length>3000)return null;const d=JSON.parse(raw);const seat=n=>Number.isInteger(n)&&n>=1&&n<=11;const name=s=>typeof s==='string'&&s.length<=20;const g=x=>x&&seat(x.seat)&&x.seat!==d.seat&&name(x.giver);if(d.v!==1||!seat(d.seat)||!name(d.name)||!Number.isInteger(d.tokens)||d.tokens<0||d.tokens>176||!g(d.heaven)||!g(d.hell))return null;return d;}catch{return null;}
+}
+const checkinFields=['storyGiftName','storyGiver','storyGiftPrice','storyCaption'];
+function storeCheckinDraft(k){if(!checkinDrafts||!['avatar','event','heaven','hell'].includes(k))return;checkinDrafts[k]=Object.fromEntries(checkinFields.map(id=>[id,$(id).value]));}
+function applyCheckinDraft(k){if(!checkinDrafts)return;const d=checkinDrafts[k];for(const id of checkinFields)$(id).value=d?.[id]||'';}
+function importCheckin(d){if(!d)return;checkinData=d;const h='H'+pad(d.heaven.seat),x='X'+pad(d.hell.seat);const price=Number.isInteger(d.heaven.price)&&d.heaven.price>0&&d.heaven.price<=10000000?String(d.heaven.price):'';
+ checkinDrafts={avatar:{storyCaption:`好禮 ${h} · 壞禮 ${x}`},event:{},heaven:{storyGiftName:h,storyGiver:d.heaven.giver,storyGiftPrice:price},hell:{storyGiftName:x,storyGiver:d.hell.giver}};
+ $('storyName').value=d.name;$('storyTitle').value='剩餘代幣 '+d.tokens+' 枚';$('storyAttachIcon').checked=true;selectPlayerIcon(d.seat);$('storyImported').hidden=false;$('storyImportedSummary').textContent=`${pad(d.seat)} · ${d.name} ｜ ${d.tokens} 枚代幣 ｜ ${h}（${d.heaven.giver}）｜ ${x}（${d.hell.giver}）`;storyKind='avatar';applyCheckinDraft('avatar');setStory('avatar');
+}
 function setStory(k){
+  if(checkinData){storeCheckinDraft(storyKind);applyCheckinDraft(k);}
   storyKind = k;
   const m = storyMeta[k];
   document.querySelectorAll('[data-story]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.story === k)));
@@ -3153,12 +3165,13 @@ openView = function(v){
   syncMobile(v);
   if(v === 'story') drawStory();
   if(v === 'home' && window.__updateScrolly) window.__updateScrolly();
-  if(location.hash !== '#' + v){
+  if(location.hash !== '#' + v && !(v==='story'&&location.hash.startsWith('#story?')&&checkinData)){
     try{ history.replaceState(null, '', '#' + v); }catch(e){}
   }
 };
 window.addEventListener('hashchange', () => {
-  const v = location.hash.slice(1);
+  const v = location.hash.slice(1).split('?')[0];
+  if(v==='story'&&location.hash.startsWith('#story?')){const d=parseCheckin();if(d)importCheckin(d);}
   if($('view-' + v)) openView(v);
 });
 
@@ -3167,7 +3180,8 @@ $('brandHome').onclick=()=>openView('home');
 $('al-back-download').onclick=()=>$('al-download').scrollIntoView({behavior:'smooth',block:'start'});
 function eventDateText(c=config){let date=c.date;if(date){const d=new Date(date+'T00:00:00Z');date=date.replaceAll('-','/')+'（'+'日一二三四五六'[d.getUTCDay()]+'）';}return [date,c.time,c.location].filter(Boolean).join(' · ');}
 collectConfigText();renderConfigText();$('eventMeta').textContent=[config.event,eventDateText()].filter(Boolean).join(' · ');$('storyEventTitle').placeholder=config.event;$('storyEventMeta').placeholder=eventDateText()||'活動日期或地點';drawStory();
-const initial = location.hash.slice(1);
+const initial = location.hash.slice(1).split('?')[0];
+const importedCheckin=parseCheckin();if(importedCheckin)importCheckin(importedCheckin);
 openView($('view-'+initial)?initial:'home');
 </script>
 <dialog aria-label="電影式遊戲開場" class="tgp-opening" id="tgpOpening"><div class="tgp-opening-bg" id="tgpOpeningBg"></div><div class="tgp-opening-screen" id="tgpOpeningScreen"><video aria-label="THE GIFT PLAN 電影式預告" id="tgpIntroVideo" playsinline="" preload="metadata" webkit-playsinline=""></video></div><div class="tgp-opening-bar"><span class="en">◆ THE GIFT PLAN</span><div class="buttons"><button id="tgpOpeningSound" type="button">關閉聲音</button><button autofocus="" id="tgpOpeningSkip" type="button">跳過開場 →</button></div></div><button class="tgp-opening-start" hidden="" id="tgpOpeningStart" type="button">▶ 播放開場（有聲）</button><button class="tgp-opening-audio" hidden="" id="tgpOpeningAudio" type="button">♪ 點一下開啟聲音</button><div class="tgp-opening-progress"><div aria-hidden="true" class="tgp-opening-track"><div class="tgp-opening-fill" id="tgpOpeningFill"></div></div><p id="tgpOpeningStatus" role="status">準備播放…</p></div></dialog>

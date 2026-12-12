@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"><meta content="#121916" name="theme-color"/><title>THE GIFT PLAN｜雙面吹牛王 · R10.0</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"><meta content="#121916" name="theme-color"/><title>THE GIFT PLAN｜雙面吹牛王 · R10.2</title>
 <link href="favicons/01_home/favicon-home.svg" rel="icon" type="image/svg+xml"/>
 <link href="favicons/01_home/favicon-home-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="favicons/01_home/favicon-home.ico" rel="shortcut icon"/>
@@ -1381,6 +1381,7 @@ button.tv-btn[aria-pressed=true]:hover:not(:disabled){
 <button class="sc-btn-ghost" data-open="quick" type="button">三分鐘速讀</button>
 <button class="sc-btn-ghost" data-open="story" type="button">製作紀念限動</button>
 </div>
+<details style="margin:12px 0 18px;padding:12px;border:1px solid #bca16c88;background:#121916e8;color:#f6f2e8;border-radius:6px" id="stageLauncher"><summary style="cursor:pointer;color:#e8cc90;font-weight:700">▣ 工作人員・電視舞台入口</summary><p style="font-size:.86rem;margin:8px 0">電腦連接電視後，在同一個舞台頁切換規則、前導、待機、直播與片尾。主持人仍使用手機。</p><label for="stageRoom">房間代碼</label> <input id="stageRoom" inputmode="numeric" maxlength="6" value="1225" style="width:100px"><div class="buttons" style="margin-top:8px"><button type="button" data-stage-mode="rules" style="color:#e8cc90;border-color:#bca16c">電視規則導讀</button><button type="button" data-stage-mode="opening" style="color:#e8cc90;border-color:#bca16c">播放前導</button><button type="button" data-stage-mode="standby" style="color:#e8cc90;border-color:#bca16c">舞台待機</button><button type="button" data-stage-mode="live" style="background:#bca16c;color:#121916">正式直播</button><button type="button" data-stage-mode="finale" style="color:#e8cc90;border-color:#bca16c">頒獎片尾</button><button type="button" id="stageCopy" style="color:#e8cc90;border-color:#bca16c">複製直播網址</button></div><small id="stageLauncherMsg" style="color:#d1bd92">開啟後按 F 進入全螢幕；1 待機、2 規則、3 前導、4 直播、5 片尾。</small></details><script>(()=>{const el=document.getElementById('stageRoom'),msg=document.getElementById('stageLauncherMsg');try{el.value=localStorage.getItem('TGP_STAGE_ROOM')||'1225'}catch{}function link(mode){const room=el.value.trim();if(!/^\d{4,6}$/.test(room)){msg.textContent='請輸入 4–6 位數房號';return null;}try{localStorage.setItem('TGP_STAGE_ROOM',room)}catch{}const u=new URL('stage.html',location.href);u.searchParams.set('room',room);u.searchParams.set('mode',mode);return u.href;}document.querySelectorAll('#stageLauncher [data-stage-mode]').forEach(b=>b.onclick=()=>{const u=link(b.dataset.stageMode);if(u)location.href=u;});document.getElementById('stageCopy').onclick=async()=>{const u=link('live');if(!u)return;try{await navigator.clipboard.writeText(u);msg.textContent='已複製直播網址'}catch{msg.textContent=u}};})();</script>
 <div class="show10-journey"><button data-open="prep" type="button"><small>01 / BEFORE</small><strong>準備禮物</strong><span>A／B 貼標・賽前清單</span></button><button data-open="demo" data-demo="heaven" type="button"><small>02 / LEARN</small><strong>親自試玩</strong><span>天堂、地獄、終局</span></button><button data-open="story" type="button"><small>03 / AFTER</small><strong>留下紀念</strong><span>四款限動圖框</span></button></div><div class="sc-hero-pills">
 <div><strong>{{n}}</strong><span>位玩家{{hostSuffix}}</span></div>
 <div><strong>{{gifts}}</strong><span>份神秘禮物</span></div>
@@ -2045,7 +2046,7 @@ function drawPureIconShowcase(seatKey){
   ctx.fillStyle = rightGlow;
   ctx.fillRect(420, 400, 500, 1100);
 
-  const icx = canvas.width / 2, icy = canvas.height / 2; // R10.0: center the complete role medallion on the 9:16 canvas
+  const icx = canvas.width / 2, icy = canvas.height / 2; // R10.2: center the complete role medallion on the 9:16 canvas
   ctx.save();
   const halo = ctx.createRadialGradient(icx, icy, 30, icx, icy, 290);
   halo.addColorStop(0, 'rgba(235, 212, 162, 0.36)');
@@ -2277,14 +2278,14 @@ function syncStoryIconVisibility(){
 
 let checkinData=null, checkinDrafts=null;
 function parseCheckin(){
- try{const hash=location.hash;if(!hash.startsWith('#story?'))return null;const raw=new URLSearchParams(hash.slice(7)).get('result');if(!raw||raw.length>3000)return null;const d=JSON.parse(raw);const seat=n=>Number.isInteger(n)&&n>=1&&n<=11;const name=t=>typeof t==='string'&&t.length<=20;const giver=x=>x&&name(x.giver);if(![1,2].includes(d.v)||!seat(d.seat)||!name(d.name)||!giver(d.heaven)||!giver(d.hell))return null;return {v:2,seat:d.seat,name:d.name,heaven:{giver:d.heaven.giver,...(typeof d.heaven.code==='string'&&/^[ABH](?:0[1-9]|1[01])$/.test(d.heaven.code)?{code:d.heaven.code}:{}),...(Number.isInteger(d.heaven.price)&&d.heaven.price>0&&d.heaven.price<=10000000?{price:d.heaven.price}:{})},hell:{giver:d.hell.giver,...(typeof d.hell.code==='string'&&/^[ABX](?:0[1-9]|1[01])$/.test(d.hell.code)?{code:d.hell.code}:{})}};}catch{return null;}
+ try{const hash=location.hash;if(!hash.startsWith('#story?'))return null;const raw=new URLSearchParams(hash.slice(7)).get('result');if(!raw||raw.length>3000)return null;const d=JSON.parse(raw);const seat=n=>Number.isInteger(n)&&n>=1&&n<=11;const name=t=>typeof t==='string'&&t.length<=20;const giver=x=>x&&name(x.giver);if(![1,2].includes(d.v)||!seat(d.seat)||!name(d.name)||!giver(d.heaven)||!giver(d.hell))return null;return {v:2,seat:d.seat,name:d.name,awards:Array.isArray(d.awards)?d.awards.filter(a=>typeof a==='string'&&a.length<=20).slice(0,5):[],heaven:{giver:d.heaven.giver,...(typeof d.heaven.code==='string'&&/^[ABH](?:0[1-9]|1[01])$/.test(d.heaven.code)?{code:d.heaven.code}:{}),...(Number.isInteger(d.heaven.price)&&d.heaven.price>0&&d.heaven.price<=10000000?{price:d.heaven.price}:{})},hell:{giver:d.hell.giver,...(typeof d.hell.code==='string'&&/^[ABX](?:0[1-9]|1[01])$/.test(d.hell.code)?{code:d.hell.code}:{})}};}catch{return null;}
 }
 const checkinFields=['storyGiftName','storyGiver','storyGiftDetail','storyCaption'];
 function storeCheckinDraft(k){if(!checkinDrafts||!['avatar','event','heaven','hell'].includes(k))return;checkinDrafts[k]=Object.fromEntries(checkinFields.map(id=>[id,$(id).value]));}
 function applyCheckinDraft(k){if(!checkinDrafts)return;const d=checkinDrafts[k];for(const id of checkinFields)$(id).value=d?.[id]||'';}
 function importCheckin(d){if(!d)return;checkinData=d;
  checkinDrafts={avatar:{},event:{},heaven:{storyGiver:d.heaven.giver,...(d.heaven.price?{storyGiftDetail:'價值 NT$ '+d.heaven.price.toLocaleString('en-US')+' 的天堂好禮'}:{})},hell:{storyGiver:d.hell.giver}};
- $('storyName').value=d.name;$('storyTitle').value='';$('storyEventTitle').value='';$('storyEventMeta').value='';$('storyAttachIcon').checked=true;selectPlayerIcon(d.seat);$('storyImported').hidden=false;$('storyImportedSummary').textContent=`${pad(d.seat)} · ${d.name} ｜ 天堂：${d.heaven.giver} ｜ 地獄：${d.hell.giver}`;storyKind='avatar';applyCheckinDraft('avatar');setStory('avatar');
+ $('storyName').value=d.name;$('storyTitle').value=(d.awards||[])[0]||'';$('storyEventTitle').value='';$('storyEventMeta').value='';$('storyAttachIcon').checked=true;selectPlayerIcon(d.seat);$('storyImported').hidden=false;$('storyImportedSummary').textContent=`${pad(d.seat)} · ${d.name} ｜ 天堂：${d.heaven.giver} ｜ 地獄：${d.hell.giver}`;storyKind='avatar';applyCheckinDraft('avatar');setStory('avatar');
  try{history.replaceState(null,'','#story');}catch(e){}
 }
 function setStory(k){

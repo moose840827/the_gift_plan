@@ -2045,7 +2045,7 @@ function drawPureIconShowcase(seatKey){
   ctx.fillStyle = rightGlow;
   ctx.fillRect(420, 400, 500, 1100);
 
-  const icx = 540, icy = 865;
+  const icx = canvas.width / 2, icy = canvas.height / 2; // R9.2.1: center the complete role medallion on the 9:16 canvas
   ctx.save();
   const halo = ctx.createRadialGradient(icx, icy, 30, icx, icy, 290);
   halo.addColorStop(0, 'rgba(235, 212, 162, 0.36)');
@@ -2193,7 +2193,7 @@ function drawStory(){
     if(sub)  rows.push({ type: 'sub',  text: sub,  size: isAvatar ? 28 : 29, col: m.subCol,  weight: 700, h: 44 });
     if(cap)  rows.push({ type: 'cap',  text: `「${cap}」`, size: isAvatar ? 27 : 28, col: '#E3DED2', weight: 500, h: 48, divider: rows.length > 0 });
 
-    const padY = 28;
+    const padY = isAvatar && !hasPhoto && rows.length === 3 ? 16 : 28; // Keep the centered emblem clear of a three-line nameplate.
     const divExtra = rows.some(r => r.divider) ? 18 : 0;
     const bodyH = rows.reduce((acc, r) => acc + r.h, 0) + divExtra;
     const cardH = Math.max(hasMini ? 124 : 96, bodyH + padY * 2);

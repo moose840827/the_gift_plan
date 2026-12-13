@@ -2,7 +2,7 @@
   "categories": {
     "players": "玩家角色",
     "brand": "品牌主視覺",
-    "stages": "舞台背景",
+    "stages": "電視舞台素材",
     "props": "遊戲道具",
     "awards": "封神徽章",
     "story": "紀念限動",
@@ -293,21 +293,21 @@
     {
       "id": "stage-favicon",
       "title": "電視舞台識別",
-      "cat": "brand",
-      "preview": "game-library/brand/stage-favicon.svg",
+      "cat": "stages",
+      "preview": "game-library/stages/stage-favicon.svg",
       "files": [
         {
-          "url": "game-library/brand/stage-favicon.svg",
+          "url": "game-library/stages/stage-favicon.svg",
           "label": "SVG",
-          "local": "brand/stage-favicon.svg"
+          "local": "stages/stage-favicon.svg"
         },
         {
-          "url": "game-library/brand/stage-favicon.png",
+          "url": "game-library/stages/stage-favicon.png",
           "label": "PNG",
-          "local": "brand/stage-favicon.png"
+          "local": "stages/stage-favicon.png"
         }
       ],
-      "desc": "舞台專屬 Icon",
+      "desc": "舞台網站專屬識別 Icon · SVG／PNG",
       "en": ""
     },
     {
@@ -1090,7 +1090,7 @@
   "bundles": {
     "all": {
       "url": "game-library/packs/TGP-all.zip",
-      "size": 4578130
+      "size": 4578081
     },
     "players": {
       "url": "game-library/packs/TGP-players.zip",
@@ -1098,11 +1098,11 @@
     },
     "brand": {
       "url": "game-library/packs/TGP-brand.zip",
-      "size": 620707
+      "size": 560662
     },
     "stages": {
       "url": "game-library/packs/TGP-stages.zip",
-      "size": 994393
+      "size": 1054391
     },
     "props": {
       "url": "game-library/packs/TGP-props.zip",

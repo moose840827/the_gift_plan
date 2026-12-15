@@ -25,7 +25,7 @@ body[data-stage="final"] button.primary:hover:not(:disabled),body[data-stage="co
 .host-hint strong{color:var(--green)}
 body[data-stage="hell"] .host-hint strong{color:var(--red)}
 .story-types button img{width:46px;height:80px;object-fit:cover;border-radius:4px;border:1px solid #bca16c88;flex-shrink:0}
-.story-preview canvas{cursor:grab;touch-action:none;user-select:none}
+.story-preview canvas{cursor:grab;touch-action:pan-y;user-select:none}
 .story-preview canvas.dragging{cursor:grabbing}
 .story-toggle{display:flex;align-items:center;gap:8px;margin:10px 0 12px;font-size:.9rem;cursor:pointer}
 .story-toggle input{width:18px;height:18px;accent-color:var(--green)}
@@ -1723,7 +1723,7 @@ button.tv-btn[aria-pressed=true]:hover:not(:disabled){
 <canvas aria-label="限時動態圖框預覽" height="1920" id="storyCanvas" width="1080"></canvas>
 <div class="story-preview-actions">
 <button id="storyZoomOpen" type="button">放大預覽</button>
-<button class="story-quick-dl" disabled="" id="storyQuickDownload" type="button">快速下載 PNG</button>
+<button class="story-quick-dl" disabled="" id="storyQuickDownload" type="button">儲存到相簿／分享</button>
 </div>
 </div>
 </div>
@@ -2574,7 +2574,8 @@ async function initOfflineMingFont(){
 }
 if($('storyQuickDownload')){
   $('storyQuickDownload').onclick = () => {
-    if($('storyDownload')) $('storyDownload').click();
+    if($('storyShare') && !$('storyShare').hidden) $('storyShare').click();
+    else if($('storyDownload')) $('storyDownload').click();
   };
 }
 

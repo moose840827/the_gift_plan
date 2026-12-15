@@ -1709,10 +1709,10 @@ button.tv-btn[aria-pressed=true]:hover:not(:disabled){
 <div class="field"><label for="storyCaption" id="storyCaptionLabel">一句話紀念（選填）</label><input id="storyCaption" maxlength="40" placeholder="例如：今天的命運，由我決定。"/></div>
 <label class="story-toggle"><input checked="" id="storyShowCard" type="checkbox"/> <span><strong>顯示禮物資訊</strong>（所有欄位留白時自動隱藏）</span></label>
 <div class="story-action-bar">
-<button class="primary" disabled="" id="storyDownload" type="button">下載限動 PNG</button>
-<button hidden="" id="storyShare" type="button">分享至限動</button>
+<button class="primary" hidden="" id="storyShare" type="button">儲存到相簿／分享</button>
+<button disabled="" id="storyDownload" type="button">下載 PNG 檔案</button>
 </div>
-<p class="status" id="storyStatus" role="status">先選擇圖框並加入照片，下載按鈕就會啟用。</p>
+<p class="status" id="storyStatus" role="status">先選擇圖框並加入照片，就能儲存到相簿。</p>
 <p class="tiny muted">照片只在你的裝置處理，不會上傳。可以用手指拖動或雙指縮放，下載後即可分享至限動。</p>
 </div>
 <div class="story-preview" id="storyPreviewBox">
@@ -2514,9 +2514,9 @@ if(navigator.share && navigator.canShare){
     try{
       const f = new File([await storyBlob()], storyFilename(), { type: 'image/png' });
       if(navigator.canShare({ files: [f] })) await navigator.share({ files: [f] });
-      else $('storyStatus').textContent = '此裝置不支援直接分享，請點「下載限動 PNG」。';
+      else $('storyStatus').textContent = '此裝置不支援直接分享，請點「下載 PNG 檔案」。';
     }catch(e){
-      if(e.name !== 'AbortError') $('storyStatus').textContent = '無法直接分享，請點「下載限動 PNG」。';
+      if(e.name !== 'AbortError') $('storyStatus').textContent = '無法直接分享，請點「下載 PNG 檔案」。';
     }
   };
 }

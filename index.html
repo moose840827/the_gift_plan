@@ -1343,10 +1343,10 @@ button.tv-btn[aria-pressed=true]:hover:not(:disabled){
 <div style="position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:16px 16px 0 0;background:#000">
 <video id="liveCamVideo" autoplay playsinline muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
 <img id="liveCamFrame" alt="" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
-<div style="position:absolute;left:15.7%;top:29.7%;width:68.5%;height:58.1%;border:2px dashed #e8cc90;border-radius:8px;pointer-events:none"></div>
+<div style="position:absolute;left:3%;top:2%;width:94%;height:96%;border:2px dashed #e8cc90;border-radius:8px;pointer-events:none"></div>
 </div>
 <label style="display:flex;align-items:center;gap:10px;margin:12px 14px 0;font-size:13px">美肌<input id="liveCamBeauty" type="range" min="0" max="100" value="40" style="flex:1"><span id="liveCamBeautyVal">40</span></label>
-<p style="margin:8px 14px 0;font-size:13px">把主體放進金色虛線框內，拍出來就是圖框裡的樣子，不用再調整。</p>
+<p style="margin:8px 14px 0;font-size:13px">照片會滿版 9:16，圖框漸層會透過去；把主體放在畫面中央偏上，避開下方文字區。</p>
 <div style="display:flex;gap:8px;padding:12px 14px 16px">
 <button id="liveCamFlip" type="button" style="flex:1;padding:12px">切換鏡頭</button>
 <button id="liveCamShot" type="button" style="flex:2;padding:12px;background:#bca16c;color:#121916;font-weight:800;border:none;border-radius:10px">拍照</button>
@@ -2165,7 +2165,7 @@ function drawStory(){
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, 1080, 1920);
 
-  const wx = 170, wy = 570, ww = 740, wh = 1115;
+  const wx = 0, wy = 0, ww = 1080, wh = 1920;
   if(hasPhoto){
     const z = parseFloat($('storyZoom').value) || 1;
     const dx = parseFloat($('storyX').value) || 0;
@@ -2471,11 +2471,11 @@ $('liveCamShot').onclick=()=>{
   let dispW,dispH,offX,offY;
   if(vidAR>stageAR){ dispH=1; dispW=vidAR/stageAR; offX=(1-dispW)/2; offY=0; }
   else{ dispW=1; dispH=stageAR/vidAR; offX=0; offY=(1-dispH)/2; }
-  const fx=170/1080, fy=570/1920, fw=740/1080, fh=1115/1920;
+  const fx=0, fy=0, fw=1, fh=1;
   const sx=((fx-offX)/dispW)*v.videoWidth, sy=((fy-offY)/dispH)*v.videoHeight;
   const sw=(fw/dispW)*v.videoWidth, sh=(fh/dispH)*v.videoHeight;
-  const c=document.createElement('canvas'); c.width=740; c.height=1115;
-  const cx=c.getContext('2d'); cx.filter=beautyFilter(+$('liveCamBeauty').value); cx.drawImage(v,sx,sy,sw,sh,0,0,740,1115);
+  const c=document.createElement('canvas'); c.width=1080; c.height=1920;
+  const cx=c.getContext('2d'); cx.filter=beautyFilter(+$('liveCamBeauty').value); cx.drawImage(v,sx,sy,sw,sh,0,0,1080,1920);
   const img=new Image();
   img.onload=()=>{ photo=img; for(const [id,val] of [['storyZoom',1],['storyX',0],['storyY',0]]) $(id).value=val; $('storyCropWrap').hidden=false; $('storyStatus').textContent='拍照完成！構圖已對準圖框，可直接下載，或微調縮放。'; closeLiveCam(); drawStory(); };
   img.src=c.toDataURL('image/jpeg',0.92);

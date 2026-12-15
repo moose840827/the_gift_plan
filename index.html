@@ -2450,7 +2450,7 @@ async function openLiveCam(){
   const dlg=$('liveCamDialog');
   try{
     liveStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:liveFacing,width:{ideal:1920},height:{ideal:1920}},audio:false});
-  }catch(e){ $('storyStatus').textContent='無法開啟相機，請允許相機權限，或改用相簿選照片。'; return; }
+  }catch(e){ const st=$('storyStatus'); st.textContent='無法開啟相機（權限被拒或裝置沒有相機），請改用「從相簿選照片」。'; st.scrollIntoView({behavior:'smooth',block:'center'}); return; }
   $('liveCamVideo').srcObject=liveStream;
   loadStoryFrame(storyKind);
   const fi=frameImgs[storyKind];
@@ -2461,7 +2461,7 @@ function closeLiveCam(){ liveStream?.getTracks().forEach(t=>t.stop()); liveStrea
 
 function beautyFilter(v){ const t=v/100; return `brightness(${1+0.10*t}) contrast(${1-0.06*t}) saturate(${1+0.12*t}) blur(${0.6*t}px)`; }
 $('liveCamBeauty').oninput=e=>{ $('liveCamBeautyVal').textContent=e.target.value; $('liveCamVideo').style.filter=beautyFilter(+e.target.value); };
-$('storyLiveCam').onclick=()=>{ $('liveCamVideo').style.filter=beautyFilter(+$('liveCamBeauty').value); openLiveCam(); };
+$('storyLiveCam').onclick=async e=>{ const b=e.currentTarget,old=b.innerHTML; b.innerHTML='<span>正在開啟相機…</span>'; b.disabled=true; $('liveCamVideo').style.filter=beautyFilter(+$('liveCamBeauty').value); await openLiveCam(); b.innerHTML=old; b.disabled=false; };
 $('liveCamClose').onclick=closeLiveCam;
 $('liveCamFlip').onclick=async()=>{ liveFacing=liveFacing==='environment'?'user':'environment'; liveStream?.getTracks().forEach(t=>t.stop()); try{ liveStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:liveFacing},audio:false}); $('liveCamVideo').srcObject=liveStream; }catch(e){ $('storyStatus').textContent='切換鏡頭失敗。'; } };
 $('liveCamShot').onclick=()=>{

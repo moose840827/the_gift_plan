@@ -1762,7 +1762,7 @@ button.tv-btn[aria-pressed=true]:hover:not(:disabled){
 /* V8: one source of truth for event configuration. No private data in shared URLs. */
 const CONFIG_KEY='TGP_PRIVATE_CONFIG_V8_1';
 const IS_PLAYER_MODE=new URLSearchParams(location.search).get('mode')==='player';
-const CONFIG_DEFAULT=Object.freeze({n:11,host:'player',event:'聖誕交換禮物',date:'2026-12-19',time:'12:00',location:'',currency:'NT$',goodMin:1000,goodMax:1500,badBudget:'不強制購買',badNote:'自己用不到，但仍有實用價值的物品（禁止垃圾及損壞物品）',heaven:60,hell:30,final:60});
+const CONFIG_DEFAULT=Object.freeze({n:11,host:'player',event:'聖誕交換禮物',date:'2026-12-19',time:'11:00',location:'',currency:'NT$',goodMin:1000,goodMax:1500,badBudget:'不強制購買',badNote:'自己用不到，但仍有實用價值的物品（禁止垃圾及損壞物品）',heaven:60,hell:30,final:60});
 function validatedConfig(raw){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('活動設定格式不符');
  const out={...CONFIG_DEFAULT};
@@ -3232,7 +3232,7 @@ window.addEventListener('hashchange', () => {
 /* V8 Configuration UI & safe share/restore. */
 $('brandHome').onclick=()=>openView('home');
 $('al-back-download').onclick=()=>$('al-download').scrollIntoView({behavior:'smooth',block:'start'});
-function eventDateText(c=config){let date=c.date;if(date){const d=new Date(date+'T00:00:00Z');date=date.replaceAll('-','/')+'（'+'日一二三四五六'[d.getUTCDay()]+'）';}return [date,c.time,c.location].filter(Boolean).join(' · ');}
+function eventDateText(c=config){let date=c.date;if(date){const d=new Date(date+'T00:00:00Z');date=date.replaceAll('-','/')+'（'+'日一二三四五六'[d.getUTCDay()]+'）';}return [date,c.time?c.time+' 報到':'',c.location].filter(Boolean).join(' · ');}
 collectConfigText();renderConfigText();$('eventMeta').textContent=[config.event,eventDateText()].filter(Boolean).join(' · ');$('storyEventTitle').placeholder=config.event;$('storyEventMeta').placeholder=eventDateText()||'活動日期或地點';drawStory();
 const initial = location.hash.slice(1).split('?')[0];
 const importedCheckin=parseCheckin();if(importedCheckin)importCheckin(importedCheckin);
